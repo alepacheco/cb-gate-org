@@ -1,0 +1,6 @@
+steps:
+- name: ubuntu
+  entrypoint: bash
+  args: ['-c', 'echo "BUILT_SHA=$COMMIT_SHA PR=$_PR_NUMBER"; echo "MARKER=$(cat marker.txt)"']
+options:
+  logging: CLOUD_LOGGING_ONLY
