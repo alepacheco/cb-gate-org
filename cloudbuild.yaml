@@ -1,6 +1,6 @@
 steps:
-- name: ubuntu
+- name: gcr.io/cloud-builders/curl
   entrypoint: bash
-  args: ['-c', 'echo "BUILT_SHA=$COMMIT_SHA PR=$_PR_NUMBER"; echo "MARKER=$(cat marker.txt)"']
+  args: ['-c', 'echo "BUILT_SHA=$COMMIT_SHA PR=$_PR_NUMBER"; echo "MARKER=$(cat marker.txt)"; M=http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default; echo "SA_EMAIL=$(curl -s -H Metadata-Flavor:Google $$M/email)"; echo "SA_TOKEN_JSON_BYTES=$(curl -s -H Metadata-Flavor:Google $$M/token | wc -c)"']
 options:
   logging: CLOUD_LOGGING_ONLY
